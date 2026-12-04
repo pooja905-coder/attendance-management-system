@@ -1,0 +1,23 @@
+# Optional Render "Blueprint". You can also create the service manually (see DEPLOYMENT_GUIDE.md).
+services:
+  - type: web
+    name: student-attendance-system
+    runtime: docker
+    plan: free
+    healthCheckPath: /actuator/health
+    autoDeploy: true
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SAMPLE_USER_PASSWORD
+        sync: false
+      - key: APP_TIMEZONE
+        value: Asia/Kolkata

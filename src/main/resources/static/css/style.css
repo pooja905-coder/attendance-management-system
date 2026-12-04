@@ -1,0 +1,46 @@
+:root { --brand:#3730a3; --brand2:#1e3a8a; --bg:#f4f6fb; }
+body { background: var(--bg); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+/* ---------- login ---------- */
+.login-wrap { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:1rem;
+  background: linear-gradient(135deg, var(--brand2), #6d28d9); }
+.login-card { width:100%; max-width:420px; border:0; border-radius:1rem; box-shadow:0 20px 50px rgba(0,0,0,.25); }
+.login-logo { font-size:2.5rem; }
+
+/* ---------- layout ---------- */
+.sidebar { position:fixed; top:0; left:0; bottom:0; width:250px; z-index:1040; display:flex; flex-direction:column;
+  background: linear-gradient(180deg, var(--brand2), #312e81); color:#fff; overflow-y:auto;
+  transform:translateX(-100%); transition:transform .25s ease; }
+body.sidebar-open .sidebar { transform:none; }
+.sidebar-backdrop { display:none; }
+body.sidebar-open .sidebar-backdrop { display:block; position:fixed; inset:0; background:rgba(0,0,0,.45); z-index:1030; }
+.sidebar .brand { padding:1.25rem 1.25rem .75rem; font-weight:700; font-size:1.1rem; }
+.sidebar .brand small { display:block; font-weight:400; opacity:.7; font-size:.75rem; }
+.sidebar .nav-link { color:rgba(255,255,255,.8); padding:.65rem 1.25rem; border-radius:0; display:flex; gap:.6rem; align-items:center; }
+.sidebar .nav-link:hover { background:rgba(255,255,255,.1); color:#fff; }
+.sidebar .nav-link.active { background:rgba(255,255,255,.18); color:#fff; font-weight:600; border-left:4px solid #fbbf24; padding-left:calc(1.25rem - 4px); }
+.sidebar .user-box { margin-top:auto; padding:1rem 1.25rem; border-top:1px solid rgba(255,255,255,.15); font-size:.9rem; }
+.mobile-bar { position:sticky; top:0; z-index:1020; background:#fff; box-shadow:0 1px 6px rgba(0,0,0,.08); padding:.6rem 1rem; }
+.content { padding:1rem; }
+@media (min-width: 992px) {
+  .sidebar { transform:none; }
+  .content { margin-left:250px; padding:2rem; }
+  .mobile-bar { display:none; }
+}
+
+/* ---------- cards ---------- */
+.card { border:0; border-radius:.9rem; box-shadow:0 2px 12px rgba(30,41,90,.07); }
+.stat-card .stat-icon { width:48px; height:48px; border-radius:.8rem; display:flex; align-items:center; justify-content:center; font-size:1.4rem; color:#fff; }
+.stat-card .stat-value { font-size:1.7rem; font-weight:700; line-height:1.1; }
+.bg-g1 { background:linear-gradient(135deg,#4f46e5,#818cf8); }
+.bg-g2 { background:linear-gradient(135deg,#0891b2,#22d3ee); }
+.bg-g3 { background:linear-gradient(135deg,#d97706,#fbbf24); }
+.bg-g4 { background:linear-gradient(135deg,#059669,#34d399); }
+.bg-g5 { background:linear-gradient(135deg,#dc2626,#f87171); }
+.bg-g6 { background:linear-gradient(135deg,#7c3aed,#c084fc); }
+.page-title { font-weight:700; margin-bottom:1.25rem; }
+.table > :not(caption) > * > * { vertical-align:middle; }
+.table thead th { font-size:.8rem; text-transform:uppercase; letter-spacing:.03em; color:#64748b; white-space:nowrap; }
+.chart-box { position:relative; height:290px; }
+.progress { height:.55rem; }
+#toastBox { position:fixed; right:1rem; bottom:1rem; z-index:2000; }

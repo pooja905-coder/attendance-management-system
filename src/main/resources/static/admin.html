@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - Attendance Management</title>
+  <link rel="icon" href="data:,">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="sidebar-backdrop"></div>
+<aside class="sidebar">
+  <div class="brand">🎓 Attendance<small>Admin Panel</small></div>
+  <nav class="nav flex-column mt-2">
+    <a class="nav-link" href="#" data-tab="dashboard">📊 Dashboard</a>
+    <a class="nav-link" href="#" data-tab="students">🧑‍🎓 Students</a>
+    <a class="nav-link" href="#" data-tab="faculty">👩‍🏫 Faculty</a>
+    <a class="nav-link" href="#" data-tab="subjects">📚 Subjects</a>
+    <a class="nav-link" href="#" data-tab="assign">🔗 Assign Subjects</a>
+    <a class="nav-link" href="#" data-tab="records">🗂️ Attendance Records</a>
+    <a class="nav-link" href="#" data-tab="reports">📈 Reports</a>
+  </nav>
+  <div class="user-box">
+    <div class="mb-2">Signed in as<br><strong id="userName">...</strong></div>
+    <button id="logoutBtn" class="btn btn-sm btn-outline-light w-100">Logout</button>
+  </div>
+</aside>
+
+<div class="mobile-bar d-flex align-items-center gap-2">
+  <button id="menuBtn" class="btn btn-outline-secondary btn-sm">☰</button>
+  <strong>Admin Panel</strong>
+</div>
+
+<main class="content">
+  <!-- Dashboard -->
+  <section id="tab-dashboard" class="d-none">
+    <h3 class="page-title">Dashboard</h3>
+    <div class="row g-3 mb-3" id="statCards"></div>
+    <div class="row g-3">
+      <div class="col-lg-7"><div class="card"><div class="card-body"><h6>Subject-wise attendance %</h6><div class="chart-box"><canvas id="chSubjects"></canvas></div></div></div></div>
+      <div class="col-lg-5"><div class="card"><div class="card-body"><h6>Present vs Absent</h6><div class="chart-box"><canvas id="chPie"></canvas></div></div></div></div>
+      <div class="col-12"><div class="card"><div class="card-body"><h6>Last 7 days</h6><div class="chart-box"><canvas id="chTrend"></canvas></div></div></div></div>
+    </div>
+  </section>
+
+  <!-- Students -->
+  <section id="tab-students" class="d-none">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+      <h3 class="page-title m-0">Students</h3>
+      <div class="d-flex gap-2">
+        <input id="studentSearch" class="form-control" placeholder="Search name / roll / dept">
+        <button id="addStudent" class="btn btn-primary text-nowrap">+ Add Student</button>
+      </div>
+    </div>
+    <div class="card"><div class="card-body" id="studentsTable"></div></div>
+  </section>
+
+  <!-- Faculty -->
+  <section id="tab-faculty" class="d-none">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3 class="page-title m-0">Faculty</h3>
+      <button id="addFaculty" class="btn btn-primary">+ Add Faculty</button>
+    </div>
+    <div class="card"><div class="card-body" id="facultyTable"></div></div>
+  </section>
+
+  <!-- Subjects -->
+  <section id="tab-subjects" class="d-none">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h3 class="page-title m-0">Subjects</h3>
+      <button id="addSubject" class="btn btn-primary">+ Add Subject</button>
+    </div>
+    <p class="text-muted small">A subject is taught to all students whose <strong>department and semester</strong> match the subject.</p>
+    <div class="card"><div class="card-body" id="subjectsTable"></div></div>
+  </section>
+
+  <!-- Assign -->
+  <section id="tab-assign" class="d-none">
+    <h3 class="page-title">Assign Subjects to Faculty</h3>
+    <div class="card"><div class="card-body" id="assignTable"></div></div>
+  </section>
+
+  <!-- Records -->
+  <section id="tab-records" class="d-none">
+    <h3 class="page-title">Attendance Records</h3>
+    <div class="card mb-3"><div class="card-body row g-2 align-items-end">
+      <div class="col-6 col-md-2"><label class="form-label small mb-1">From</label><input type="date" id="recFrom" class="form-control"></div>
+      <div class="col-6 col-md-2"><label class="form-label small mb-1">To</label><input type="date" id="recTo" class="form-control"></div>
+      <div class="col-md-3"><label class="form-label small mb-1">Subject</label><select id="recSubject" class="form-select"></select></div>
+      <div class="col-md-3"><label class="form-label small mb-1">Student</label><input id="recQ" class="form-control" placeholder="Name or roll no"></div>
+      <div class="col-md-2"><button id="recGo" class="btn btn-primary w-100">Search</button></div>
+    </div></div>
+    <div class="card"><div class="card-body" id="recordsTable"></div></div>
+  </section>
+
+  <!-- Reports -->
+  <section id="tab-reports" class="d-none">
+    <h3 class="page-title">Attendance Reports</h3>
+    <div class="card mb-3"><div class="card-body row g-2 align-items-end">
+      <div class="col-6 col-md-2"><label class="form-label small mb-1">From</label><input type="date" id="repFrom" class="form-control"></div>
+      <div class="col-6 col-md-2"><label class="form-label small mb-1">To</label><input type="date" id="repTo" class="form-control"></div>
+      <div class="col-md-3"><label class="form-label small mb-1">Subject</label><select id="repSubject" class="form-select"></select></div>
+      <div class="col-md-2"><label class="form-label small mb-1">Department</label><input id="repDept" class="form-control" placeholder="All"></div>
+      <div class="col-md-3 d-flex gap-2"><button id="repGo" class="btn btn-primary flex-fill">Generate</button><a id="repCsv" class="btn btn-outline-success flex-fill" href="#">CSV</a></div>
+    </div></div>
+    <p class="small text-muted">Percentages below 75% are highlighted in red.</p>
+    <div class="card"><div class="card-body" id="reportTable"></div></div>
+  </section>
+</main>
+
+<!-- Generic add/edit modal -->
+<div class="modal fade" id="formModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-scrollable">
+    <form class="modal-content" id="entityForm">
+      <div class="modal-header"><h5 class="modal-title" id="formTitle"></h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div id="formError" class="alert alert-danger py-2 d-none"></div>
+        <div id="formFields"></div>
+      </div>
+      <div class="modal-footer"><button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>
